@@ -115,6 +115,23 @@ extern "C" void action_save_data(lv_event_t * e){
 
   StyleManager.save();
   ReadAndSendData();
+
+  for (int i = 2; i < strip.numPixels(); i++)
+    {                                                     // For each pixel in strip...
+      strip.setPixelColor(i, strip.Color(255, 24, 24)); //  Set pixel's color (in RAM)
+      strip.show();                                       //  Update strip to match
+      delay(50);                                          //  Pause for a moment
+    }
+    delay(2000);
+    for (int i = 2; i < strip.numPixels(); i++)
+    {                                                     // For each pixel in strip...
+      strip.setPixelColor(i, strip.Color(57, 255, 20)); //  Set pixel's color (in RAM)
+      strip.show();                                       //  Update strip to match
+      delay(50);                                          //  Pause for a moment
+    }
+
+
+
   Serial.println("-----** DATA SENT **------");
   Serial.println("--------------------------");
 
@@ -149,7 +166,7 @@ void my_touchpad_read(lv_indev_t *indev, lv_indev_data_t *data)
     data->state = LV_INDEV_STATE_PRESSED;
     data->point.x = touchX;
     data->point.y = touchY;
-#if 1
+#if 0
     Serial.printf("x: %03d, y: %03d\n", data->point.x, data->point.y);
 #endif
   }
@@ -166,6 +183,10 @@ void setup()
   tft.begin();
   tft.setRotation(0);
   tft.setBrightness(255);
+
+  strip.begin(); // INITIALIZE NeoPixel strip object (REQUIRED)
+  strip.show();  // Turn OFF all pixels ASAP
+  strip.setBrightness(50);
  
   lv_init();
   lv_tick_set_cb((lv_tick_get_cb_t)millis);
@@ -199,6 +220,13 @@ void setup()
  
   lv_task_handler(); /* Let LVGL do its work. */
   ui_tick();
+
+  for (int i = 2; i < strip.numPixels(); i++)
+    {                                                     // For each pixel in strip...
+        strip.setPixelColor(i, strip.Color(57,255, 20)); //  Set pixel's color (in RAM)
+        strip.show();                                       //  Update strip to match
+        delay(50);                                          //  Pause for a moment
+    }
 }
  
 
